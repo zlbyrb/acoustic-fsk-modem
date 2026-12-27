@@ -1,4 +1,12 @@
 
+preamble = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+ending = [1]*16
+
+
+
+
+
+
 def text_to_bits(text):
     #convert text to a list of bits, 8 per character, highest bit first
     bits = []
@@ -9,4 +17,13 @@ def text_to_bits(text):
             bits.append(bit)
     return bits
 
-print(text_to_bits("Hi"))
+def build_frame(text):
+    #returns the preamble, the text (message bits), and the ending as one list
+    message_bits = preamble + text_to_bits(text) + ending
+    return message_bits
+
+
+#print statements for debug
+frame = build_frame("Hi")
+print(frame)
+print(len(frame))
